@@ -11,20 +11,14 @@ fn main() {
     let mut solution = 0;
 
     for line in contents.lines() {
-        let chars: Vec<char> = line.chars().collect();
-        let direction: char = chars[0];
-        let number = chars
-            .iter()
-            .filter(|elem| elem.to_digit(10).is_some())
-            .fold(0, |acc, elem| acc * 10 + elem.to_digit(10).unwrap());
-
-        for _ in 0..number {
-            if direction == 'R' {
-                pointer = (pointer + 1) % dial_size;
-            } else {
-                pointer = (pointer - 1) % dial_size;
-            }
-        }
+        let (direction, num_list) = line.split_at(1);
+        let number: i32 = num_list.parse().unwrap();
+        let increment = match direction {
+            "L" => -number,
+            "R" => number,
+            _ => 0,
+        };
+        pointer = (pointer + increment) % dial_size;
 
         if pointer == 0 {
             solution += 1;
